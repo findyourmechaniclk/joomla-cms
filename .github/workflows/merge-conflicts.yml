@@ -1,5 +1,6 @@
 name: "Detect merge conflicts"
 on:
+  workflow_dispatch:
   # So that PRs touching the same files as the push are updated
   push:
   # So that the `dirtyLabel` is removed if conflicts are resolved
