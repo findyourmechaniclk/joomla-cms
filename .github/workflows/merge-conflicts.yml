@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "merge-conflicts.yml"
+# Estimated savings: ~2 min/run
+#
 name: "Detect merge conflicts"
 on:
   workflow_dispatch:
@@ -9,6 +14,10 @@ on:
   pull_request_target:
     types: [synchronize]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   main:
     runs-on: ubuntu-latest
