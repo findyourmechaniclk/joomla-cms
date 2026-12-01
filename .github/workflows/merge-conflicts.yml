@@ -9,6 +9,10 @@ on:
   pull_request_target:
     types: [synchronize]
 
+concurrency:
+  group: merge-conflicts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   main:
     runs-on: ubuntu-latest
